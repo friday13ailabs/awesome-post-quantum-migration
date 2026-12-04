@@ -119,6 +119,7 @@ Every guide starts with the same step: find out where you use RSA and elliptic-c
 - [PQClean](https://github.com/PQClean/PQClean) - Retired and archived in Aug 2026; its README points to the successor projects (mlkem-native, mldsa-native, slhdsa-c, liboqs).
 - [Cloudflare CIRCL](https://github.com/cloudflare/circl) - Go cryptography library including post-quantum schemes.
 - [Bouncy Castle](https://www.bouncycastle.org/) - Java and C# libraries with post-quantum algorithms.
+- [PyCryptodome](https://github.com/Legrandin/pycryptodome) - Self-contained Python library; since late 2026 it adds ML-KEM, ML-DSA, SLH-DSA and the hybrid X-Wing KEM (ML-KEM-768 + X25519) for HPKE. No TLS of its own.
 - [rustls](https://github.com/rustls/rustls) - Rust TLS library; X25519MLKEM768 hybrid key exchange is available with the aws-lc-rs provider.
 - [AWS-LC](https://github.com/aws/aws-lc) - AWS's general-purpose crypto library with ML-KEM and ML-DSA.
 
