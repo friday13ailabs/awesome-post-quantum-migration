@@ -2,7 +2,7 @@
 
 **The NSA says move to post-quantum cryptography *immediately*. This is the list of what to read, what to check, and what already supports it.**
 
-On 2 December 2026 the NSA told owners of US national security systems to "immediately accelerate" the move to post-quantum cryptography (PQC). The same day, a joint ONCD/NSA/CISA statement said AI companies had disclosed discoveries that "impact the security of some cryptography currently in use", while assessing that they do **not** present "an immediate and widespread threat". This repository collects the primary sources, standards, tools and vendor announcements in one place.
+On 2 December 2026 the NSA told owners of US national security systems to "immediately accelerate" the move to post-quantum cryptography (PQC). The same day, a joint ONCD/NSA/CISA statement said AI companies had disclosed discoveries that "impact the security of some cryptography currently in use", while assessing that they do **not** present "an immediate and widespread threat". This repository collects the primary sources, standards, tools and vendor announcements in one place. It is only a collection of information already available online, gathered to help people better understand post-quantum migration.
 
 > **What this list is:** links to primary sources, with one line each.
 > **What it is not:** advice for your particular system, or a claim that any specific algorithm is broken.
