@@ -10,6 +10,8 @@ Thanks for helping keep this list useful.
 - **Label interpretation.** Commentary goes under "Reading the advisory", never under the official sections.
 - **No claims that an algorithm is broken** unless the primary source says so.
 - **Check the link works** and the page says what your line claims.
+- **Own words.** No copied paragraphs, images or logos. Quotations only if very short, in quotation marks, and from US government sources.
+- **"Start here" and "Common questions" use official statements only.** Say who said it; if the sources are silent, say so.
 
 ## Pull requests
 

@@ -6,10 +6,16 @@ On 2 December 2026 the NSA told owners of US national security systems to "immed
 
 > **What this list is:** links to primary sources, with one line each.
 > **What it is not:** advice for your particular system, or a claim that any specific algorithm is broken.
-> Interpretation is labelled as interpretation. Last checked: **3 December 2026**.
+> Interpretation is labelled as interpretation.
+>
+> Links last tested: **16 December 2026**. Descriptions last checked against their pages: **3 December 2026** (NSA press release, joint statement and OpenSSH page re-read on 16 December).
 
 ## Contents
 
+- [Start here](#start-here)
+- [Where to start, by role](#where-to-start-by-role)
+- [Quick self-checks](#quick-self-checks)
+- [Common questions](#common-questions)
 - [The December 2026 advisory](#the-december-2026-advisory)
 - [Reading the advisory: expert commentary](#reading-the-advisory-expert-commentary)
 - [Standards](#standards)
@@ -21,6 +27,48 @@ On 2 December 2026 the NSA told owners of US national security systems to "immed
 - [Books](#books)
 - [Glossary](#glossary)
 - [Contributing](#contributing)
+
+## Start here
+
+**What happened.** See the paragraph at the top: an NSA advisory for US national security systems, and a joint government statement, both on 2 December 2026.
+
+**How serious officials say it is.** The joint statement's assessment is that this is not "an immediate and widespread threat". Neither it nor the NSA press release says what was found or names an affected algorithm.
+
+**Does it affect me?**
+
+- You run or supply a US national security system: the advisory is addressed to you. Read [the advisory](#the-december-2026-advisory).
+- You run other servers, software or a company: the advisory is not addressed to you. The NSA press release notes that nearly all modern technology depends on cryptography. Other governments publish their own timelines; see [Government migration guidance](#government-migration-guidance).
+- You just use a phone and a browser: several widely used products already turn on post-quantum key exchange by default; see [What already supports PQC](#what-already-supports-pqc) and [For everyone](#for-everyone-basics-that-still-matter).
+
+**What to look at first.** The NSA press release ends with three steps: inventory your cryptographic dependencies, assess risk, then triage and implement. The six actions are summarised under [The December 2026 advisory](#the-december-2026-advisory); tools for the first step are under [Find your own cryptography](#find-your-own-cryptography-inventory-and-scanning).
+
+## Where to start, by role
+
+Pointers into this list, not a plan for your system.
+
+- **Developer** - Find what your code and dependencies use with the [inventory tools](#find-your-own-cryptography-inventory-and-scanning), then see what your language or library already ships under [Libraries](#libraries) and [What already supports PQC](#what-already-supports-pqc). The algorithms and TLS hybrids are defined under [Standards](#standards).
+- **Ops / sysadmin** - Run the [quick self-checks](#quick-self-checks) against your own servers, then read actions 2 and 5 of [the advisory](#the-december-2026-advisory) (TLS 1.3, hybrid key exchange, updates). The OpenSSL and OpenSSH entries are under [What already supports PQC](#what-already-supports-pqc).
+- **Security lead / CISO** - Read the six actions in [the advisory](#the-december-2026-advisory) and NIST IR 8547 under [Standards](#standards). National timelines are under [Government migration guidance](#government-migration-guidance); the vendor questions checklist is under [Find your own cryptography](#find-your-own-cryptography-inventory-and-scanning).
+- **Everyone else** - [Start here](#start-here), [Common questions](#common-questions) and [For everyone](#for-everyone-basics-that-still-matter).
+
+## Quick self-checks
+
+These show what a connection negotiates today, nothing more. Only scan servers you run or are allowed to test.
+
+- **Your browser** - Open [Cloudflare Research: Post-Quantum Key Agreement](https://pq.cloudflareresearch.com/). The page reports the key agreement your browser negotiated with it (for example X25519MLKEM768). It tests that one connection only.
+- **Your SSH client** - `ssh -Q kex | grep -E 'mlkem|sntrup'` lists the post-quantum key exchanges your client supports. From OpenSSH 10.1 the client also warns when a server does not offer one; the [OpenSSH page](https://www.openssh.org/pq.html) explains the warning and what to update.
+- **Your TLS server** - The forward-secrecy check of [testssl.sh](https://github.com/testssl/testssl.sh) (`testssl.sh --fs your.host`) lists the key-exchange groups a server offers. Since version 3.2 it prints a line for the KEMs offered, such as X25519MLKEM768.
+
+## Common questions
+
+Answers use only the joint statement and the NSA press release linked below. Where they are silent, this says so.
+
+- **Is RSA or elliptic-curve cryptography broken?** Neither the joint statement nor the NSA press release says that. The joint statement says the discoveries "impact the security of some cryptography currently in use" and are not "an immediate and widespread threat"; neither document names an affected algorithm. Views on which algorithms might be meant are commentary; see [Reading the advisory](#reading-the-advisory-expert-commentary).
+- **Is this about quantum computers?** Not only. The NSA press release names two concerns: the newly disclosed discoveries, and the existing concern about quantum computing. The joint statement does not mention quantum computing; it describes discoveries disclosed by AI companies.
+- **Who is the advisory for?** Owners, operators and vendors of US national security systems. The joint statement speaks more broadly of industry and government upgrading together, without listing steps. For guidance aimed at other organisations, see [Government migration guidance](#government-migration-guidance).
+- **Why move now if the threat is not immediate?** The NSA press release gives two reasons: adversaries already collect encrypted data to decrypt later, and firmware signatures and hardware roots of trust are hard to change once equipment is bought.
+- **What does the NSA ask national security system owners to do?** The six actions in the advisory PDF, summarised under [The December 2026 advisory](#the-december-2026-advisory), starting with an inventory of where cryptography is used.
+- **What is not public?** Neither document describes the discoveries. Anything more specific is interpretation.
 
 ## The December 2026 advisory
 
@@ -88,7 +136,7 @@ Vendor and project announcements. Check the linked page for the current state; s
 
 **SSH**
 
-- [OpenSSH: post-quantum key agreement](https://www.openssh.org/pq.html) - OpenSSH has defaulted to hybrid mlkem768x25519 key exchange since 10.0; explains the "not using a post-quantum key exchange" warning.
+- [OpenSSH: post-quantum key agreement](https://www.openssh.org/pq.html) - Post-quantum key exchange by default since 9.0 (2022), hybrid mlkem768x25519 as the default since 10.0; explains the warning that 10.1 and later show when a connection is not post-quantum.
 
 **Cloud**
 
@@ -108,7 +156,7 @@ Every guide starts with the same step: find out where you use RSA and elliptic-c
 - [CBOMkit](https://github.com/cbomkit/cbomkit) - Builds a Cryptography Bill of Materials (CBOM) from source code.
 - [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) - SonarQube plugin that finds cryptographic assets in code.
 - [CycloneDX: Cryptography Bill of Materials](https://cyclonedx.org/capabilities/cbom/) - The standard format for crypto inventories.
-- [testssl.sh](https://github.com/testssl/testssl.sh) - Checks a server's TLS configuration from the command line.
+- [testssl.sh](https://github.com/testssl/testssl.sh) - Checks a server's TLS configuration from the command line, including which key-exchange groups it offers.
 - [SSLyze](https://github.com/nabla-c0d3/sslyze) - Fast TLS configuration scanner.
 - [Post-quantum questions to ask your vendors (PDF)](https://media.defense.gov/2026/Nov/04/2004022835/-1/-1/0/POST_QUANTUM_QUESTIONS_TO_ASK_YOUR_VENDORS.PDF) - NSA, ASD's ACSC and CISA checklist for third-party readiness, Nov 2026. A [quick-reference version (PDF)](https://media.defense.gov/2026/Nov/04/2004022978/-1/-1/0/POST_QUANTUM_QUESTIONS_QUICK_REFERENCE_LIST.PDF) is also available.
 
@@ -188,4 +236,4 @@ Maintained by Friday13 AI Labs. Legal notice (Impressum): [friday13ailabs.com/im
 
 ## License
 
-[CC0 1.0](LICENSE). To the extent possible under law, the authors have waived all copyright and related rights to this list.
+[CC0 1.0](LICENSE). To the extent possible under law, the authors have waived all copyright and related rights to this list. This covers only this list's own descriptions and compilation, not the linked pages, which remain under their own terms.
