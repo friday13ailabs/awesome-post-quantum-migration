@@ -1,6 +1,6 @@
 # Post-Quantum Now
 
-**The NSA says move to post-quantum cryptography *immediately*. This is the list of what to read, what to check, and what already supports it.**
+**The NSA says US national security systems should move to post-quantum cryptography *immediately*. This is the list of what to read, what to check, and what already supports it.**
 
 On 2 December 2026 the NSA told owners of US national security systems to "immediately accelerate" the move to post-quantum cryptography (PQC). The same day, a joint ONCD/NSA/CISA statement said AI companies had disclosed discoveries that "impact the security of some cryptography currently in use", while assessing that they do **not** present "an immediate and widespread threat". This repository collects the primary sources, standards, tools and vendor announcements in one place. It is only a collection of information already available online, gathered to help people better understand post-quantum migration.
 
@@ -145,7 +145,7 @@ Free legal copies are marked **free**. Editions checked against the publisher's 
 
 **Practitioners**
 
-- [Security Engineering, 3rd edition](https://www.cl.cam.ac.uk/~rja14/book.html) - Ross Anderson, Wiley, 2020. The standard book on building secure systems. **Free** on the author's page.
+- [Security Engineering, 3rd edition](https://www.cl.cam.ac.uk/archive/rja14/book.html) - Ross Anderson, Wiley, 2020. The standard book on building secure systems. Chapters **free** on the author's page.
 - [Becoming Quantum Safe](https://www.wiley.com/en-us/Becoming+Quantum+Safe%3A+Protect+Your+Business+and+Mitigate+Risks+with+Post-Quantum+Cryptography+and+Crypto-Agility-p-9781394374328) - Jai Singh Arun, Ray Harishankar, Walid Rjaibi, Wiley, 2025. PQC migration and crypto agility for security leaders.
 - [Bulletproof TLS and PKI, 2nd edition](https://www.feistyduck.com/books/bulletproof-tls-and-pki/) - Ivan Ristić, Feisty Duck, 2022. TLS deployment reference; predates hybrid post-quantum TLS.
 - [Threat Modeling: Designing for Security](https://www.wiley.com/en-us/Threat+Modeling%3A+Designing+for+Security-p-9781118809990) - Adam Shostack, Wiley, 2014. How to find what can go wrong before attackers do.
@@ -181,6 +181,10 @@ Pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first:
 ## Disclaimer
 
 This is a reading list, not security advice. The maintainers are not affiliated with the NSA, CISA, NIST or any vendor listed. Check the original source before acting on anything here.
+
+## Legal notice
+
+Maintained by Friday13 AI Labs. Legal notice (Impressum): [friday13ailabs.com/impressum](https://friday13ailabs.com/impressum). For corrections or takedown requests, open an issue or use the contact details there.
 
 ## License
 
