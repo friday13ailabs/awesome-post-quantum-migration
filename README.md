@@ -149,6 +149,10 @@ Vendor and project announcements. Check the linked page for the current state; s
 - [Go: crypto/mlkem package](https://pkg.go.dev/crypto/mlkem) - ML-KEM in the Go standard library.
 - [Java: JEP 496, ML-KEM](https://openjdk.org/jeps/496) and [JEP 497, ML-DSA](https://openjdk.org/jeps/497) - Post-quantum algorithms in the JDK since JDK 24.
 
+**Experimental projects**
+
+- [PQMesh](https://github.com/nazeeh111/PQMesh) - Experimental mutually authenticated post-quantum DTLS 1.3 endpoints and reproducible sleepy-link experiments for Thread.
+
 ## Find your own cryptography: inventory and scanning
 
 Every guide starts with the same step: find out where you use RSA and elliptic-curve cryptography.
