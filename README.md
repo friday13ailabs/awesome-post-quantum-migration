@@ -158,6 +158,7 @@ Every guide starts with the same step: find out where you use RSA and elliptic-c
 - [CycloneDX: Cryptography Bill of Materials](https://cyclonedx.org/capabilities/cbom/) - The standard format for crypto inventories.
 - [testssl.sh](https://github.com/testssl/testssl.sh) - Checks a server's TLS configuration from the command line, including which key-exchange groups it offers.
 - [SSLyze](https://github.com/nabla-c0d3/sslyze) - Fast TLS configuration scanner.
+- [CipherHorizon](https://github.com/offsetsecurity/cipherhorizon) - Self-hosted scanner that reports the post-quantum readiness of TLS endpoints and SSH servers and writes a CycloneDX CBOM.
 - [Post-quantum questions to ask your vendors (PDF)](https://media.defense.gov/2026/Nov/04/2004022835/-1/-1/0/POST_QUANTUM_QUESTIONS_TO_ASK_YOUR_VENDORS.PDF) - NSA, ASD's ACSC and CISA checklist for third-party readiness, Nov 2026. A [quick-reference version (PDF)](https://media.defense.gov/2026/Nov/04/2004022978/-1/-1/0/POST_QUANTUM_QUESTIONS_QUICK_REFERENCE_LIST.PDF) is also available.
 
 ## Libraries
