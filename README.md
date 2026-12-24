@@ -155,6 +155,7 @@ Every guide starts with the same step: find out where you use RSA and elliptic-c
 
 - [CBOMkit](https://github.com/cbomkit/cbomkit) - Builds a Cryptography Bill of Materials (CBOM) from source code.
 - [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) - SonarQube plugin that finds cryptographic assets in code.
+- [trstctl cryptographic inventory](https://github.com/ctlplne/trstctl/blob/main/docs/features/observability-and-risk.md#L355) - Records algorithms observed at TLS endpoints and in host configuration files and exports a CycloneDX bill of materials.
 - [CycloneDX: Cryptography Bill of Materials](https://cyclonedx.org/capabilities/cbom/) - The standard format for crypto inventories.
 - [testssl.sh](https://github.com/testssl/testssl.sh) - Checks a server's TLS configuration from the command line, including which key-exchange groups it offers.
 - [SSLyze](https://github.com/nabla-c0d3/sslyze) - Fast TLS configuration scanner.
